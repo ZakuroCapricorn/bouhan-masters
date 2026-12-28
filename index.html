@@ -1,0 +1,87 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>防犯マスターズ！</title>
+<link rel="icon" href="favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<meta property="og:title" content="防犯マスターズ！">
+<meta property="og:description" content="変な所だけ凝った防犯バカゲー。最高難易度では、起床するだけで勲章がもらえます。">
+<meta property="og:image" content="https://zakurocapricorn.github.io/bouhan-masters/assets/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://zakurocapricorn.github.io/bouhan-masters/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="防犯マスターズ！">
+<meta name="twitter:description" content="変な所だけ凝った防犯バカゲー。最高難易度では、起床するだけで勲章がもらえます。">
+<meta name="twitter:image" content="https://zakurocapricorn.github.io/bouhan-masters/assets/ogp.png">
+<script>
+(function () {
+  var failed = false;
+  function showFailure() {
+    failed = true;
+    var box = document.getElementById('web-load-warning');
+    if (box) box.hidden = false;
+  }
+  window.addEventListener('error', function (event) {
+    var target = event.target;
+    if (event instanceof ErrorEvent || (target && (target.tagName === 'SCRIPT' || target.tagName === 'LINK'))) showFailure();
+  }, true);
+  document.addEventListener('DOMContentLoaded', function () {
+    if (failed || document.getElementById('web-startup')) showFailure();
+    // Presentation only: enlarge the already-visible map, without advancing a turn.
+    var app = document.getElementById('app');
+    var zoomed = false;
+    var compact = window.matchMedia('(max-width:850px), (pointer:coarse)');
+    function attachMapZoom() {
+      var map = app.querySelector('.assault-map-wide');
+      if (!map) { zoomed = false; return; }
+      if (map.previousElementSibling && map.previousElementSibling.classList.contains('map-zoom-controls')) return;
+      var svg = map.querySelector('.floor-map');
+      if (!svg) return;
+      var bar = document.createElement('div');
+      bar.className = 'map-zoom-controls';
+      var button = document.createElement('button');
+      button.type = 'button';
+      var note = document.createElement('span');
+      note.className = 'muted';
+      bar.appendChild(button); bar.appendChild(note);
+      map.parentNode.insertBefore(bar, map);
+      function applyZoom() {
+        var active = zoomed && compact.matches;
+        map.classList.toggle('web-zoomed', active);
+        button.textContent = active ? 'マップ全体表示' : 'マップ拡大';
+        button.setAttribute('aria-pressed', String(active));
+        note.textContent = active ? '左右にスワイプできます' : '小さい文字は拡大できます';
+        if (active) {
+          var labels = svg.querySelectorAll('text');
+          for (var i = 0; i < labels.length; i++) {
+            if (labels[i].textContent !== '主') continue;
+            var r = labels[i].getBoundingClientRect(), m = map.getBoundingClientRect();
+            map.scrollLeft += r.left + r.width / 2 - m.left - m.width / 2;
+            break;
+          }
+        } else map.scrollLeft = 0;
+      }
+      button.addEventListener('click', function () { zoomed = !zoomed; applyZoom(); });
+      applyZoom();
+    }
+    if (app && window.MutationObserver) {
+      new MutationObserver(attachMapZoom).observe(app, {childList:true});
+      attachMapZoom();
+    }
+  });
+}());
+</script><link rel="stylesheet" href="style.css"><script defer src="map.js"></script><script defer src="prep.js"></script><script defer src="combat.js"></script><script defer src="assault.js"></script><script defer src="records.js"></script><script defer src="game.js"></script></head><body><main><header><span>HOME SURVIVAL / PROJECT</span><span>Web版 1.2.0</span></header><p id="web-load-warning" class="notice" role="alert" hidden>ゲームの読み込みまたは実行に失敗しました。公開されたURLをSafari・Chromeなどのブラウザで開き直し、ページを再読み込みしてください。</p><section id="app" aria-live="polite"><div id="web-startup" class="panel"><h1>防犯マスターズ！</h1><p>ゲームを読み込んでいます。</p><p>画面が切り替わらない場合は、JavaScriptを有効にしたSafari・Chromeなどで公開URLを開いてください。iPhoneの「ファイル」アプリのプレビューでは起動できない場合があります。</p><noscript><p role="alert">JavaScriptが無効です。このゲームにはJavaScriptが必要です。</p></noscript></div></section><footer>架空のターン制ゲーム · 現実の防犯効果を示すものではありません。</footer></main><dialog id="help-dialog" aria-labelledby="help-title"><div class="help-head"><h2 id="help-title">遊び方・ヘルプ</h2><form method="dialog"><button autofocus>閉じる</button></form></div><div class="help-body">
+<section><h3>1. 何をするゲーム？</h3><p>自分とペットの生存を目指す、架空のターン制ゲームです。</p><p>準備 → 襲撃 → 結果の順に進みます。<br>初めてならEASYから始めましょう。</p><dl><dt>逃走（基本100点）</dt><dd>出口のマスで扉・窓を開けてから「住宅から脱出」を選ぶと成功。窓からはペットを連れて出られません。</dd><dt>救援（基本80点）</dt><dd>ゲーム内の通報が成立した後、警察または警備員の到着まで生存すると成功。</dd><dt>撃退（基本60点）</dt><dd>難易度別の撃退条件を満たすと成功。</dd></dl><p>主人公のHPが0になると敗北。<br>ペットの死亡だけではゲームは終わりません。</p><p>LUNATICでも救援・撃退で勝利できますが、住宅脱出は敗北となる特殊難易度です。LUNATICでは出口マス到達時に見張りの攻撃・開放制限を一時的に猶予します。到達時と次の敵手番の2回に限り、出口の開放と脱出を別操作で行えます。住宅脱出は敗北です。</p></section>
+<section><h3>2. 難易度</h3><p><strong>EASY</strong>：社長・犬<br><strong>NORMAL</strong>：会社員・猫<br><strong>HARD</strong>：老人・ハムスター<br><strong>LUNATIC</strong>：イキリキッズ・金魚。</p><p>資金、住宅、能力、敵の強さが変化します。</p></section>
+<section><h3>3. 準備画面</h3><p>無料対策は個別または「すべて実施」で選択できます（LUNATICを除く）。</p><p>商品は防犯設備と武器・防具のタブで選択。<br>残金を超える購入や購入の取り消しはできません。<br>各設備の詳しい効果は「9. 装備の詳細」に掲載しています。<br>スプレー以外は原則1個まで。</p><p>装備は枕元、槍は購入画面で示す別室に配置されます。</p><p>準備が完了したら「襲撃開始」を選んでください。</p></section>
+<section><h3>4. ターンと基本操作</h3><p>起床まで自動進行します。<br>基本は犯人側→主人公側の順で1行動1ターン。</p><p>矢印ボタンで歩行（1マス）、走行チェックで最大2マス。<br>引き戸・玄関・勝手口・窓の操作ボタンは共通で、現在地に応じて表示が変わります。<br>引き戸は開閉、出口は開放が可能です。出口からの脱出は別操作です。<br>操作可能なときだけバリケード設置ボタンが有効になります。</p><p>状態異常などで行動できない時間は自動進行します。</p><p>HPは残り体力、疲労は蓄積量です。<br>上限に達すると通常の武器使用ができなくなります。<br>転倒すると手持ち品を落とす場合があります。</p></section>
+<section><h3>5. 所持品と戦闘画面</h3><p>所持品欄で取得・手放し・着用などを選択します。<br>装備によって片手または両手を使用します。</p><p>攻撃・投擲のボタンは選択可能な対象がいる場合に表示されます。</p><p>装備によって使用回数や状態効果が異なります。<br>詳しいゲーム内性能は下の「9. 装備の詳細」を参照してください。</p></section>
+<section><h3>6. 通報・ペット</h3><p>スマホを取り出す操作と通報操作は別です。<br>通報後は救援欄に残りターンが表示されます。</p><p>犬は自動追従、猫・ハムスターは片手、金魚は両手で運びます。<br>「ペットを抱える」ボタンが有効な時に取得できます。</p><p>ペットを置き去りにして脱出すると死亡扱いになります。</p></section>
+<section id="help-legend"><h3>7. マップの凡例</h3><div class="legend-grid"><span><b class="legend-chip hero-chip">主</b> 主人公</span><span><b class="legend-chip pet-chip">犬</b> ペット（種類別表示）</span><span><b class="legend-chip item-chip">品</b> 所持品</span><span><b class="legend-chip spear-chip">槍</b> 槍</span><span><b class="legend-chip enemy-chip">1</b> 犯人番号</span><span><b class="legend-chip enemy-chip">見</b> 見張り</span><span><b class="legend-chip gold-chip">金</b> 金品</span><span><b class="legend-chip furniture-chip">家具</b> 家具</span><span>灰色の太線：壁</span><span>黄色の線：閉じた引き戸</span><span>緑の破線：開いた引き戸</span><span>緑の実線：出口・窓</span><span>茶色の数字：バリケード残り</span></div><p>別室の固定物・所持品は最後に確認した情報です。<br>犯人やペットは見える範囲に表示されます。</p></section>
+<section><h3>8. スコアと勲章</h3><p>基本点からHPの損失割合（最大100点）とペット死亡・置き去り（50点）を引きます。<br>範囲は−150〜100点。</p><p>勲章はスコアと独立し、敗北時にも獲得可能。<br>名称・条件は難易度別です。累計転倒は同じ難易度の完了プレイを合算します。<br>タイトルの「勲章・記録」で確認できます。</p><p>終了時にブラウザへ自動保存されます。<br>同じ端末・ブラウザ・公開URLで遊んでください。別のURLや旧オフライン版の記録は自動では引き継がれません。</p><p>本作の数値・ルールは架空のゲーム用であり、現実の防犯効果を示すものではありません。</p></section><section id="help-equipment"><h3>9. 装備の詳細</h3><p>ここに記載する数値は、このゲーム内の架空の性能です。<br>実際の防犯用品や武器の性能を示すものではありません。</p>
+<details class="help-equipment-group" open><summary>武器のゲーム内性能（通常使用）</summary><p>射程・ダメージ・疲労・使用回数の一覧です。<br>「疲労依存」は固定の使用回数制限がなく、疲労上限まで使用できることを表します。</p><dl class="help-equipment-grid"><div class="help-equipment-card" data-help-weapon="素手"><dt>素手</dt><dd>ダメージ 10 ／ 射程 1マス<br>疲労 +0 ／ 片手<br>使用回数：制限なし</dd></div><div class="help-equipment-card" data-help-weapon="包丁"><dt>包丁</dt><dd>ダメージ 90 ／ 射程 1マス<br>疲労 +5 ／ 片手<br>使用回数：疲労依存</dd></div><div class="help-equipment-card" data-help-weapon="ナイフ"><dt>ナイフ</dt><dd>ダメージ 90 ／ 射程 1マス<br>疲労 +5 ／ 片手<br>使用回数：疲労依存</dd></div><div class="help-equipment-card" data-help-weapon="木刀"><dt>木刀</dt><dd>ダメージ 60 ／ 射程 2マス<br>疲労 +5 ／ 片手<br>使用回数：疲労依存</dd></div><div class="help-equipment-card" data-help-weapon="バール"><dt>バール</dt><dd>ダメージ 70 ／ 射程 1マス<br>疲労 +10 ／ 両手<br>使用回数：疲労依存</dd></div><div class="help-equipment-card" data-help-weapon="金属バット"><dt>金属バット</dt><dd>ダメージ 80 ／ 射程 2マス<br>疲労 +10 ／ 両手<br>使用回数：疲労依存</dd></div><div class="help-equipment-card" data-help-weapon="日本刀"><dt>日本刀</dt><dd>ダメージ 100 ／ 射程 2マス<br>疲労 +20 ／ 両手<br>使用回数：疲労依存</dd></div><div class="help-equipment-card" data-help-weapon="槍"><dt>槍</dt><dd>ダメージ 100 ／ 射程 3マス<br>疲労 +20 ／ 両手<br>使用回数：疲労依存</dd></div><div class="help-equipment-card" data-help-weapon="催涙スプレー"><dt>催涙スプレー</dt><dd>ダメージ 1 ／ 射程 2マス<br>疲労 +5 ／ 片手<br>使用回数：1回<br>行動阻害：3ターン（耐性判定あり）</dd></div><div class="help-equipment-card" data-help-weapon="熊スプレー"><dt>熊スプレー</dt><dd>ダメージ 1 ／ 射程 3マス<br>疲労 +5 ／ 片手<br>使用回数：1回<br>行動阻害：5ターン（耐性判定あり）</dd></div><div class="help-equipment-card" data-help-weapon="スタンガン"><dt>スタンガン</dt><dd>ダメージ 5 ／ 射程 1マス<br>疲労 +5 ／ 片手<br>使用回数：5回<br>行動阻害：2ターン（耐性判定あり）</dd></div><div class="help-equipment-card" data-help-weapon="さすまた"><dt>さすまた</dt><dd>ダメージ 0 ／ 射程 3マス<br>疲労 +10 ／ 両手<br>使用回数：疲労依存<br>双方拘束：5ターン（耐性判定あり）<br>拘束中にさすまたを失うと双方解除</dd></div><div class="help-equipment-card" data-help-weapon="強力な懐中電灯"><dt>強力な懐中電灯</dt><dd>ダメージ 0 ／ 射程 4マス<br>疲労 +5 ／ 片手<br>使用回数：疲労依存<br>行動阻害：1ターン（耐性判定あり）</dd></div></dl><p>日本刀は抜刀が必要です。ナイフは購入商品ではありません。</p><p>スプレーは範囲効果で、使用者やペットにも影響します。行動阻害は耐性によって無効になる場合があります。</p></details>
+<details class="help-equipment-group"><summary>防具・その他の所持品</summary><dl class="help-equipment-grid"><div class="help-equipment-card" data-help-product="防護服"><dt>防護服</dt><dd>着用型。被ダメージ80％軽減（端数切り上げ）。転倒ダメージ無効。着用は通常1ターン、訓練済みなら0ターン。</dd></div><div class="help-equipment-card" data-help-product="防護盾"><dt>防護盾</dt><dd>片手。所持中は自動で防御判定。成功時のダメージは0。成功率は主人公の命中率と同じ。転倒ダメージ無効。</dd></div><div class="help-equipment-card"><dt>スマートフォン</dt><dd>初期状態ではポケットに所持。取り出し1ターン、通報1ターン。</dd></div><div class="help-equipment-card"><dt>日用品</dt><dd>部屋ごとに投擲可能回数を管理。片付けで回数半減（切り上げ）。</dd></div></dl><p>防具はひるみや転倒そのもの、手持ち品の落下を防ぎません。</p></details>
+<details class="help-equipment-group"><summary>共通の戦闘・所持品ルール</summary><p>疲労は回復せず、通常の武器使用では空振りでも増えます。上限に達した使用の後に武器を失います。相手への移転または消失が発生することがあります。</p><p>投擲は射程3マス、武器20ダメージ・その他10ダメージ、疲労消費なし。投げた所持品は命中・失敗を問わず消失します。</p><p>ひるみ・起き上がりはそれぞれ1手番を消費します。状態異常で行動できない間は自動進行します。</p></details>
+<details class="help-equipment-group"><summary>防犯設備（購入商品）</summary><dl class="help-equipment-grid"><div class="help-equipment-card" data-help-product="補助錠"><dt>補助錠</dt><dd>侵入遅延 +3ターン</dd></div><div class="help-equipment-card" data-help-product="高性能錠"><dt>高性能錠</dt><dd>侵入遅延 +5ターン</dd></div><div class="help-equipment-card" data-help-product="ドアチェーン"><dt>ドアチェーン</dt><dd>侵入遅延 +1ターン</dd></div><div class="help-equipment-card" data-help-product="防犯ドア"><dt>防犯ドア</dt><dd>侵入遅延 +20ターン</dd></div><div class="help-equipment-card" data-help-product="防犯砂利"><dt>防犯砂利</dt><dd>検知3ターン短縮</dd></div><div class="help-equipment-card" data-help-product="センサーライト"><dt>センサーライト</dt><dd>検知2ターン短縮</dd></div><div class="help-equipment-card" data-help-product="人感センサー"><dt>人感センサー</dt><dd>検知4ターン短縮</dd></div><div class="help-equipment-card" data-help-product="開閉センサー"><dt>開閉センサー</dt><dd>検知1ターン短縮</dd></div><div class="help-equipment-card" data-help-product="振動センサー"><dt>振動センサー</dt><dd>検知2ターン短縮</dd></div><div class="help-equipment-card" data-help-product="屋外カメラ"><dt>屋外カメラ</dt><dd>早期検知・屋外の状況表示。停止後も最後の観測記録が残る。</dd></div><div class="help-equipment-card" data-help-product="屋内カメラ"><dt>屋内カメラ</dt><dd>対象の部屋の状況表示。映像停止後は更新されない。</dd></div><div class="help-equipment-card" data-help-product="防犯ブザー"><dt>防犯ブザー</dt><dd>近隣交流を実施済みなら救援3ターン短縮（1回）。未通報なら通報も成立。</dd></div><div class="help-equipment-card" data-help-product="緊急通報ボタン"><dt>緊急通報ボタン</dt><dd>1ターンで通報。</dd></div><div class="help-equipment-card" data-help-product="警備会社"><dt>警備会社</dt><dd>最初の検知時に警察・警備員へ自動通報。</dd></div></dl><p>異なる設備の遅延量・検知短縮量はそれぞれ加算されます。カメラの表示にはターンを消費しません。</p></details>
+<details class="help-equipment-group"><summary>無料対策の効果</summary><dl><dt>施錠</dt><dd>侵入遅延 +2ターン。</dd><dt>近隣交流</dt><dd>救援1ターン短縮、ブザー有効化。</dd><dt>トレーニング</dt><dd>命中率・盾成功率・疲労上限を改善し、着替えと抜刀の所要ターンを短縮。</dd><dt>片付け</dt><dd>双方の移動転倒率と部屋の日用品投擲回数を半減。</dd><dt>防犯意識向上・経路確認</dt><dd>起床所要時間を短縮し、出口の開放を0ターンにする。</dd></dl><p>LUNATICでは無料対策を実施できません。</p></details></section></div></dialog></body></html>
